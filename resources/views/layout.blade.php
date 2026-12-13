@@ -28,9 +28,21 @@
   @yield('isi')
 </main>
 <footer id="tentang" class="bawah"><div class="container py-4">
-  <strong>Rak Pensil</strong>
-  <p class="mb-1">Katalog toko alat tulis untuk mengecek harga dan stok sebelum belanja.</p>
-  <small>© 2026 Nur Alifia, 251011701252, 03SIFM003</small>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <strong>Rak Pensil</strong>
+      <p class="mb-0">Katalog toko alat tulis untuk mengecek harga dan stok sebelum belanja.</p>
+    </div>
+    <div class="col-md-4">
+      <strong>Jam Operasional</strong>
+      <p class="mb-0">Senin–Sabtu: 08.00–20.00 WIB<br>Minggu: 09.00–17.00 WIB</p>
+    </div>
+    <div class="col-md-4">
+      <strong>Alamat</strong>
+      <p class="mb-0">Jl. Contoh No. 12, Pamulang,<br>Tangerang Selatan</p>
+    </div>
+  </div>
+  <small class="d-block mt-3">© 2026 Nur Alifia, 251011701252, 03SIFM003</small>
 </div></footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
