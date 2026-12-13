@@ -1,36 +1,29 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function form()
-    {
-        return view('admin.login');
-    }
+    public function form() { return view('auth.login'); }
 
-    public function login(Request $request)
+    public function login(Request $r)
     {
-        $data = $request->validate(['email' => 'required|email', 'password' => 'required']);
-        $user = User::where('email', $data['email'])->first();
-
-        if (!$user || !Hash::check($data['password'], $user->password)) {
-            return back()->withInput()->with('error', 'Email atau password salah.');
+        $data = $r->validate(['username' => 'required', 'password' => 'required'],
+            ['required' => ':attribute wajib diisi.']);
+        if (!Auth::attempt($data)) {
+            return back()->withErrors(['username' => 'Username atau password salah.'])->onlyInput('username');
         }
-
-        $request->session()->regenerate();
-        session(['admin_id' => $user->id, 'admin_name' => $user->name]);
-        return redirect()->route('dashboard');
+        $r->session()->regenerate();
+        return redirect()->intended(route('produk.index'));
     }
 
-    public function logout(Request $request)
+    public function logout(Request $r)
     {
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return redirect()->route('login');
+        Auth::logout();
+        $r->session()->invalidate();
+        $r->session()->regenerateToken();
+        return redirect()->route('home');
     }
 }

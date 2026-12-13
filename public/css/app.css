@@ -1,0 +1,10 @@
+body{font-family:Archivo,sans-serif;background:#eef1f6;color:#1b2440}
+h1,h2,.merek{font-weight:800}
+.atas{background:#23418f}.merek{color:#fff;font-size:1.4rem;text-decoration:none}
+.btn-utama{background:#23418f;color:#fff}.btn-utama:hover{background:#172c66;color:#fff}
+.kotak{background:#fff;border:1px solid #d5dbe8;border-radius:6px;padding:1.5rem;margin-inline:0}
+.barang{display:flex;flex-direction:column;gap:.3rem;color:inherit;text-decoration:none}
+.barang img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;border-radius:4px}
+.harga{align-self:flex-start;background:#ffd43b;font-weight:800;padding:.2rem .7rem .2rem 1.3rem;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.barang .harga{margin-top:-1.4rem;position:relative}
+.mini{width:52px;height:52px;object-fit:cover}

@@ -1,0 +1,10 @@
+1. composer create-project laravel/laravel crud_uas_251011701252
+2. cd crud_uas_251011701252 && composer require barryvdh/laravel-dompdf
+3. Ekstrak zip ini ke folder proyek, pilih "Replace".
+4. Di .env: DB_CONNECTION=mysql, DB_DATABASE=db_uas_251011701252, DB_USERNAME=root, DB_PASSWORD=
+   (hapus tanda # di baris DB_)
+5. Buat database db_uas_251011701252 di HeidiSQL/phpMyAdmin.
+6. Taruh 6 foto produk di public/assets/images: img1.jpg sampai img6.jpg
+7. php artisan migrate:fresh --seed
+8. php artisan serve  ->  http://127.0.0.1:8000
+Login: admin / admin123
