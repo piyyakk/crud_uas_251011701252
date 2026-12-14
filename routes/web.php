@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProdukController::class, 'home'])->name('home');
 Route::get('/katalog/{produk}', [ProdukController::class, 'detail'])->name('detail');
+Route::get('/assets/images/{nama}', [ProdukController::class, 'foto']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'form'])->name('login');
